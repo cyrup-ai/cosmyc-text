@@ -110,6 +110,8 @@ pub struct ChangeItem {
     pub text: String,
     /// Insert if true, delete if false
     pub insert: bool,
+    /// Optional attributes to preserve styling
+    pub attrs: Option<crate::AttrsList>,
 }
 
 impl ChangeItem {

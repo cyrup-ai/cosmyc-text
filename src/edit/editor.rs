@@ -348,6 +348,7 @@ impl<'buffer> Edit<'buffer> for Editor<'buffer> {
                 end,
                 text: change_lines.join("\n"),
                 insert: false,
+                attrs: None,
             }
         });
 
@@ -402,6 +403,9 @@ impl<'buffer> Edit<'buffer> for Editor<'buffer> {
             // Collect text after insertion as a line
             let after: BufferLine = line.split_off(cursor.index);
             let after_len = after.text().len();
+
+            // Store attrs for change tracking before consuming
+            let attrs_for_change = attrs_list.clone();
 
             // Collect attributes
             let mut final_attrs = attrs_list.unwrap_or_else(|| {
@@ -468,6 +472,7 @@ impl<'buffer> Edit<'buffer> for Editor<'buffer> {
                 end: cursor,
                 text: data.to_string(),
                 insert: true,
+                attrs: attrs_for_change,
             }
         });
 
